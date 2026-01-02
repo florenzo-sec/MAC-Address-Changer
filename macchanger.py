@@ -6,9 +6,6 @@ from subprocess import call #calling ifconfig
 from os import getuid #checking current privileges
 from optparse import OptionParser #getting command arguments
 
-# if getuid() != 0:
-#     print("You need root privileges to change your MAC Address, quitting.")
-# else:
 
 def get_arguments():
     
@@ -35,8 +32,13 @@ def change_mac(interface,mac):
     #turning interface on
     call(["ifconfig", interface, "up"])
 
-options = get_arguments()
-change_mac(options.interface, options.mac)    
+#privileges check, you can't change MAC address without being root(UID=0)
+if getuid() != 0:
+    
+    print("You need root privileges to change your MAC Address, quitting...")
+else:   
+    options = get_arguments()
+    change_mac(options.interface, options.mac)    
 
 
 
